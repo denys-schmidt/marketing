@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Olho Vivo — Briefing SGSD/PR</title>
+<style>
+  :root {
+    --preto: #262626;
+    --cinza-escuro: #434343;
+    --creme: #DBD5CE;
+    --off-white: #F0F0F0;
+    --branco: #FFFFFF;
+    --amarelo: #E6FF6C;
+    --verde: #4ADE80;
+    --terracotta: #EF8A7A;
+    --cinza: #999999;
+    --cinza-claro: #D6D6D6;
+    --serif: Georgia, "EB Garamond", serif;
+    --sans: -apple-system, "Helvetica Neue", "Inter", "Calibri", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--preto);
+    padding: 32px 16px 48px;
+    line-height: 1.5;
+  }
+
+  .deck { max-width: 1100px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    background: var(--preto);
+    color: var(--branco);
+    padding: 28px 40px;
+    border-radius: 8px;
+    border-left: 8px solid var(--amarelo);
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .header-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .header-title em {
+    color: var(--amarelo);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: var(--cinza-claro);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* SECTION */
+  .section {
+    background: var(--branco);
+    border-radius: 8px;
+    padding: 36px 40px 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .section-tag {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--preto);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--cinza-escuro);
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  /* PIZZAS HERO */
+  .pies-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pie-card {
+    text-align: center;
+  }
+  .pie-state {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 4px;
+  }
+  .pie-program {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    min-height: 54px;
+  }
+  .score-block {
+    margin-bottom: 18px;
+    padding: 10px 0;
+    border-top: 1px solid var(--cinza-claro);
+    border-bottom: 1px solid var(--cinza-claro);
+  }
+  .score-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 4px;
+  }
+  .score-value {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1;
+    color: var(--preto);
+  }
+  .score-value small {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cinza);
+  }
+  .score-value.adverso { color: #C25542; }
+  .pie {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+  }
+  .pie::after {
+    content: '';
+    position: absolute;
+    inset: 56px;
+    background: var(--branco);
+    border-radius: 50%;
+  }
+  .pie-pct {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1;
+    z-index: 2;
+    color: var(--preto);
+  }
+  .pie-pct.adverso { color: #C25542; }
+  .pie-pct small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--cinza);
+    margin-top: 4px;
+    font-weight: 700;
+  }
+  .pie-go { background: conic-gradient(var(--verde) 0 97.9%, var(--cinza-claro) 97.9% 99.7%, var(--terracotta) 99.7% 100%); }
+  .pie-sp { background: conic-gradient(var(--verde) 0 76.9%, var(--cinza-claro) 76.9% 99.1%, var(--terracotta) 99.1% 100%); }
+  .pie-pr { background: conic-gradient(var(--verde) 0 36.9%, var(--cinza-claro) 36.9% 51.8%, var(--terracotta) 51.8% 100%); }
+
+  .pie-volume {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--preto);
+  }
+  .pie-detail {
+    font-size: 11.5px;
+    color: var(--cinza);
+    margin-top: 4px;
+  }
+
+  .pies-leg {
+    margin-top: 26px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--cinza-escuro);
+    flex-wrap: wrap;
+  }
+  .pies-leg span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pies-leg span::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+  .pies-leg .neu::before { background: var(--cinza-claro); }
+  .pies-leg .neg::before { background: var(--terracotta); }
+
+  /* 3 PONTOS */
+  .pontos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .ponto {
+    border-top: 4px solid var(--amarelo);
+    padding-top: 18px;
+  }
+  .ponto-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--preto);
+    margin-bottom: 12px;
+  }
+  .ponto-titulo {
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    color: var(--preto);
+  }
+  .ponto-texto {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--cinza-escuro);
+  }
+  .ponto-texto strong { color: var(--preto); font-weight: 700; }
+
+  /* CADÊNCIA SEMANAL */
+  .cadencia { margin-top: 4px; }
+  .cad-state { margin-bottom: 24px; }
+  .cad-state:last-child { margin-bottom: 0; }
+  .cad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--cinza-claro);
+  }
+  .cad-state-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .cad-state-name small {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--cinza);
+    margin-left: 6px;
+  }
+  .cad-summary {
+    font-size: 12.5px;
+    color: var(--cinza-escuro);
+    font-style: italic;
+  }
+  .cad-summary.adverso { color: #C25542; font-style: normal; font-weight: 700; }
+  .cad-bars {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    column-gap: 10px;
+    row-gap: 5px;
+    align-items: center;
+  }
+  .cad-week-label {
+    font-size: 10.5px;
+    color: var(--cinza);
+    text-align: right;
+  }
+  .cad-bar-track {
+    background: rgba(0,0,0,0.04);
+    height: 20px;
+    border-radius: 2px;
+    position: relative;
+  }
+  .cad-bar {
+    height: 100%;
+    border-radius: 2px;
+    min-width: 2px;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+  }
+  .cad-seg-pos { background: var(--verde); height: 100%; }
+  .cad-seg-neu { background: var(--cinza-claro); height: 100%; }
+  .cad-seg-neg { background: var(--terracotta); height: 100%; }
+  .cad-bar-value {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--preto);
+    white-space: nowrap;
+  }
+
+  /* CASOS */
+  .casos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .caso {
+    background: var(--off-white);
+    border-left: 4px solid var(--verde);
+    padding: 22px 24px;
+    border-radius: 0 6px 6px 0;
+  }
+  .caso-titulo {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .caso-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 14px;
+  }
+  .caso-texto {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--cinza-escuro);
+  }
+  .caso-texto strong { color: var(--preto); }
+
+  /* Print — A4 retrato visual (fontes grandes, 2-3 páginas) */
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    body { background: white; padding: 0; font-size: 13px; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section, .header { box-shadow: none; page-break-inside: avoid; break-inside: avoid; }
+    .deck { max-width: 100%; display: block; }
+
+    .header { padding: 20px 28px; margin-bottom: 14px; border-radius: 6px; border-left-width: 6px; }
+    .header-title { font-size: 26px; }
+    .header-meta { font-size: 11px; letter-spacing: 1.2px; }
+
+    .section { padding: 22px 28px 26px; margin-bottom: 14px; border-radius: 6px; border: 1px solid #eee; }
+    .section-tag { font-size: 11px; letter-spacing: 1.6px; margin-bottom: 6px; }
+    .section-title { font-size: 22px; margin-bottom: 4px; }
+    .section-sub { font-size: 12px; margin-bottom: 22px; }
+
+    /* Pizzas IA */
+    .pies-row { gap: 22px; }
+    .pie-state { font-size: 11px; letter-spacing: 1.5px; margin-bottom: 4px; }
+    .pie-program { font-size: 19px; min-height: 44px; margin-bottom: 14px; }
+    .score-block { padding: 10px 0; margin-bottom: 16px; }
+    .score-label { font-size: 10px; letter-spacing: 1.2px; margin-bottom: 4px; }
+    .score-value { font-size: 32px; }
+    .score-value small { font-size: 14px; }
+    .pie { width: 150px; height: 150px; margin: 0 auto 14px; }
+    .pie::after { inset: 46px; }
+    .pie-pct { font-size: 22px; }
+    .pie-pct small { font-size: 10px; margin-top: 3px; letter-spacing: 1.2px; }
+    .pie-volume { font-size: 16px; }
+    .pie-detail { font-size: 11.5px; margin-top: 4px; }
+    .pies-leg { margin-top: 18px; gap: 24px; font-size: 11.5px; }
+    .pies-leg span::before { width: 10px; height: 10px; }
+
+    /* Cadência */
+    .cadencia { margin-top: 4px; }
+    .cad-state { margin-bottom: 18px; }
+    .cad-header { margin-bottom: 10px; padding-bottom: 6px; }
+    .cad-state-name { font-size: 16px; }
+    .cad-state-name small { font-size: 10px; letter-spacing: 1.1px; margin-left: 6px; }
+    .cad-summary { font-size: 12px; }
+    .cad-bars { grid-template-columns: 130px 1fr; column-gap: 10px; row-gap: 5px; }
+    .cad-week-label { font-size: 11px; }
+    .cad-bar-track { height: 18px; }
+    .cad-bar-value { font-size: 12px; margin-left: 8px; font-weight: 700; }
+
+    /* 3 pontos */
+    .pontos { gap: 24px; }
+    .ponto { padding-top: 16px; border-top-width: 4px; }
+    .ponto-num { font-size: 32px; margin-bottom: 10px; }
+    .ponto-titulo { font-size: 16px; margin-bottom: 10px; }
+    .ponto-texto { font-size: 13px; line-height: 1.55; }
+
+    /* Casos */
+    .casos { gap: 18px; }
+    .caso { padding: 18px 22px; border-left-width: 4px; }
+    .caso-titulo { font-size: 17px; margin-bottom: 5px; }
+    .caso-tag { font-size: 10.5px; letter-spacing: 1.1px; margin-bottom: 11px; }
+    .caso-texto { font-size: 12.5px; line-height: 1.55; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-title">
+      Olho Vivo <em>· Retomar a agenda positiva</em>
+    </div>
+    <div class="header-meta">
+      SGSD/PR · Maio 2026
+    </div>
+  </header>
+
+  <!-- SECTION 1: PIZZAS COMPARATIVAS -->
+  <section class="section">
+    <div class="section-tag">Como a imprensa cobriu</div>
+    <h2 class="section-title">Sentimento por programa · 4 semanas, 1.998 notícias</h2>
+    <p class="section-sub">
+      Cobertura monitorada entre 08/abr e 06/mai/2026.
+    </p>
+
+    <div class="pies-row">
+      <div class="pie-card">
+        <div class="pie-state">Goiás</div>
+        <div class="pie-program">IA Contra<br>o Crime</div>
+        <div class="score-block">
+          <div class="score-label">Score de Sentimento de IA</div>
+          <div class="score-value">8,5<small>/10</small></div>
+        </div>
+        <div class="pie pie-go">
+          <div class="pie-pct">98%<small>positivo</small></div>
+        </div>
+        <div class="pie-volume">657 notícias</div>
+        <div class="pie-detail">13 em Tier 1 · 2 adversas · +50 positivas hoje</div>
+      </div>
+
+      <div class="pie-card">
+        <div class="pie-state">São Paulo</div>
+        <div class="pie-program">Muralha<br>Paulista</div>
+        <div class="score-block">
+          <div class="score-label">Score de Sentimento de IA</div>
+          <div class="score-value">7,2<small>/10</small></div>
+        </div>
+        <div class="pie pie-sp">
+          <div class="pie-pct">77%<small>positivo</small></div>
+        </div>
+        <div class="pie-volume">1.173 notícias</div>
+        <div class="pie-detail">55 em Tier 1 · TCE-SP em vista</div>
+      </div>
+
+      <div class="pie-card">
+        <div class="pie-state">Paraná</div>
+        <div class="pie-program">Olho Vivo</div>
+        <div class="score-block">
+          <div class="score-label">Score de Sentimento de IA</div>
+          <div class="score-value adverso">5,7<small>/10</small></div>
+        </div>
+        <div class="pie pie-pr">
+          <div class="pie-pct adverso">48%<small>adverso</small></div>
+        </div>
+        <div class="pie-volume">168 notícias</div>
+        <div class="pie-detail">9 em Tier 1 · 8 adversos (89%)</div>
+      </div>
+    </div>
+
+    <div class="pies-leg">
+      <span>Positivo</span>
+      <span class="neu">Neutro</span>
+      <span class="neg">Adverso</span>
+    </div>
+  </section>
+
+  <!-- SECTION 1.5: CADÊNCIA SEMANAL -->
+  <section class="section">
+    <div class="section-tag">Cadência semanal</div>
+    <h2 class="section-title">Como o Paraná saiu da imprensa</h2>
+    <p class="section-sub">
+      Volume de notícias por semana. Mesma janela, três programas. PR começou na frente — e foi a 1.
+    </p>
+
+    <div class="cadencia">
+      <div class="cad-state">
+        <div class="cad-header">
+          <div class="cad-state-name">Olho Vivo <small>Paraná</small></div>
+          <div class="cad-summary adverso">147 → 16 → 4 → 1 · curva de extinção dominada por adverso</div>
+        </div>
+        <div class="cad-bars">
+          <div class="cad-week-label">Sem 1 · 08–14/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 23.9%;"><div class="cad-seg-pos" style="flex-grow:62;"></div><div class="cad-seg-neu" style="flex-grow:21;"></div><div class="cad-seg-neg" style="flex-grow:64;"></div><span class="cad-bar-value">147</span></div></div>
+          <div class="cad-week-label">Sem 2 · 15–21/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 2.6%;"><div class="cad-seg-neu" style="flex-grow:3;"></div><div class="cad-seg-neg" style="flex-grow:13;"></div><span class="cad-bar-value">16</span></div></div>
+          <div class="cad-week-label">Sem 3 · 22–28/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 0.65%;"><div class="cad-seg-neu" style="flex-grow:1;"></div><div class="cad-seg-neg" style="flex-grow:3;"></div><span class="cad-bar-value">4</span></div></div>
+          <div class="cad-week-label">Sem 4 · 29/abr–06/mai</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 0.16%;"><div class="cad-seg-neg" style="flex-grow:1;"></div><span class="cad-bar-value">1</span></div></div>
+        </div>
+      </div>
+
+      <div class="cad-state">
+        <div class="cad-header">
+          <div class="cad-state-name">IA Contra o Crime <small>Goiás</small></div>
+          <div class="cad-summary">80 → 195 → 305 → 77 · cadência reativada com 50 releases hoje</div>
+        </div>
+        <div class="cad-bars">
+          <div class="cad-week-label">Sem 1 · 08–14/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 13.0%;"><div class="cad-seg-pos" style="flex-grow:79;"></div><div class="cad-seg-neu" style="flex-grow:1;"></div><span class="cad-bar-value">80</span></div></div>
+          <div class="cad-week-label">Sem 2 · 15–21/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 31.7%;"><div class="cad-seg-pos" style="flex-grow:186;"></div><div class="cad-seg-neu" style="flex-grow:7;"></div><div class="cad-seg-neg" style="flex-grow:2;"></div><span class="cad-bar-value">195</span></div></div>
+          <div class="cad-week-label">Sem 3 · 22–28/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 49.5%;"><div class="cad-seg-pos" style="flex-grow:301;"></div><div class="cad-seg-neu" style="flex-grow:4;"></div><span class="cad-bar-value">305</span></div></div>
+          <div class="cad-week-label">Sem 4 · 29/abr–06/mai</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 12.5%;"><div class="cad-seg-pos" style="flex-grow:77;"></div><span class="cad-bar-value">77</span></div></div>
+        </div>
+      </div>
+
+      <div class="cad-state">
+        <div class="cad-header">
+          <div class="cad-state-name">Muralha Paulista <small>São Paulo</small></div>
+          <div class="cad-summary">126 → 265 → 166 → 616 · 77% positivo médio mesmo sob TCE-SP</div>
+        </div>
+        <div class="cad-bars">
+          <div class="cad-week-label">Sem 1 · 08–14/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 20.5%;"><div class="cad-seg-pos" style="flex-grow:112;"></div><div class="cad-seg-neu" style="flex-grow:14;"></div><span class="cad-bar-value">126</span></div></div>
+          <div class="cad-week-label">Sem 2 · 15–21/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 43.0%;"><div class="cad-seg-pos" style="flex-grow:189;"></div><div class="cad-seg-neu" style="flex-grow:76;"></div><span class="cad-bar-value">265</span></div></div>
+          <div class="cad-week-label">Sem 3 · 22–28/abr</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 27.0%;"><div class="cad-seg-pos" style="flex-grow:127;"></div><div class="cad-seg-neu" style="flex-grow:38;"></div><div class="cad-seg-neg" style="flex-grow:1;"></div><span class="cad-bar-value">166</span></div></div>
+          <div class="cad-week-label">Sem 4 · 29/abr–06/mai</div>
+          <div class="cad-bar-track"><div class="cad-bar" style="width: 100%;"><div class="cad-seg-pos" style="flex-grow:474;"></div><div class="cad-seg-neu" style="flex-grow:133;"></div><div class="cad-seg-neg" style="flex-grow:9;"></div><span class="cad-bar-value">616</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 3 PONTOS PARA O LEANDRO -->
+  <section class="section">
+    <div class="section-tag">Resumo</div>
+    <h2 class="section-title">3 pontos principais</h2>
+    <p class="section-sub">
+      O playbook de quem está enfrentando o mesmo questionamento.
+    </p>
+
+    <div class="pontos">
+      <div class="ponto">
+        <div class="ponto-num">01</div>
+        <div class="ponto-titulo">Questionamento no TCE é parte do ciclo</div>
+        <p class="ponto-texto">
+          GO e SP passaram pelos <strong>mesmos tipos de questionamento</strong>, inclusive com
+          processo do TCE aberto. Nenhum dos dois parou —
+          ao contrário, <strong>aumentaram a intensidade das pautas positivas</strong>.
+        </p>
+      </div>
+
+      <div class="ponto">
+        <div class="ponto-num">02</div>
+        <div class="ponto-titulo">Pauta positiva é a melhor defesa</div>
+        <p class="ponto-texto">
+          Cada release sobre caso resolvido <strong>dilui o ruído e enfraquece denúncias</strong>.
+          SP <strong>quadruplicou o volume na semana 4</strong>. GO mantém
+          cadência constante. PR pode fazer o mesmo — e tem mais matéria-prima.
+        </p>
+      </div>
+
+      <div class="ponto">
+        <div class="ponto-num">03</div>
+        <div class="ponto-titulo">PR tem mais histórias para contar</div>
+        <p class="ponto-texto">
+          Olho Vivo opera há menos tempo, mas <strong>tem mais casos resolvidos</strong> do
+          que GO. Cada dia: menos bandido na rua. Cada caso: tecnologia salvou. <strong>Falta
+          virar release</strong> com cadência GO/SP.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CASOS ÍCONICOS -->
+  <section class="section">
+    <div class="section-tag">Evidência</div>
+    <h2 class="section-title">Casos que só foram resolvidos com a ajuda do Olho Vivo</h2>
+    <p class="section-sub">
+      Histórias prontas para virar release. Apelo midiático e demonstração de uso.
+    </p>
+
+    <div class="casos">
+      <div class="caso">
+        <div class="caso-titulo">Gol branco com meia placa</div>
+        <div class="caso-tag">6º BPM Cascavel · 05/05/2026</div>
+        <p class="caso-texto">
+          Vítima descreveu &ldquo;Gol branco, placa começando com ALU&rdquo;. O Olho Vivo
+          retornou a placa completa <strong>(ALU5D**)</strong> a partir das características
+          parciais cruzadas com a rede de câmeras. Resultado: <strong>4 prisões e 1 veículo
+          recuperado em 3h17min</strong>.
+        </p>
+      </div>
+
+      <div class="caso">
+        <div class="caso-titulo">Placa clonada · um carro em duas cidades</div>
+        <div class="caso-tag">4º e 14º BPM · Foz ↔ Londrina · Abril/2026</div>
+        <p class="caso-texto">
+          Sistema identificou a mesma placa <strong>(GGP6J**)</strong> circulando
+          simultaneamente em Foz do Iguaçu e Londrina, a 500 km de distância. Operação
+          conjunta entre batalhões levou à <strong>prisão em flagrante</strong> e identificação
+          de carro roubado no RJ com placas adulteradas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
